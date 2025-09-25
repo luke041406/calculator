@@ -1,5 +1,5 @@
 import sys
-from PyQt6.QtWidgets import QApplication, QWidget
+from PyQt6.QtWidgets import QApplication, QWidget, QPushButton, QMessageBox
 
 class Calculator(QWidget):
     """
@@ -25,6 +25,17 @@ class Calculator(QWidget):
         # 창의 위치와 크기를 설정합니다. (x, y, 너비, 높이)
         # 화면의 (300, 300) 위치에 400x500 크기의 창이 생성됩니다.
         self.setGeometry(300, 300, 400, 500)
+
+        # 메시지 버튼 생성
+        btn = QPushButton('메시지', self)
+        btn.move(50, 50)
+        btn.clicked.connect(self.showMessageBox)
+
+    def showMessageBox(self):
+        """
+        버튼 클릭 시 메시지 박스를 표시하는 슬롯 메서드입니다.
+        """
+        QMessageBox.information(self, '메시지', 'Button Clicked')
 
 
 if __name__ == '__main__':
